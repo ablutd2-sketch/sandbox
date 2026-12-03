@@ -1,0 +1,15 @@
+# Domyślni recenzenci dla całego repozytorium
+* @ablutd2-sketch @przerail7
+
+# Podział odpowiedzialności za poszczególne moduły
+/api/ @ablutd2-sketch
+/shaders/ @ablutd2-sketch
+/src/ @ablutd2-sketch
+
+/core/ @przerail7
+/bots/ @przerail7
+/data/ @przerail7
+/utils/ @przerail7
+
+# Zmiany w konfiguracji CI/CD wymagają sprawdzenia przez obie osoby
+/.github/ @ablutd2-sketch @przerail7
