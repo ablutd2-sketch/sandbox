@@ -1,0 +1,41 @@
+name: Sandbox CI Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-scripts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie kodu z repozytorium
+        uses: actions/checkout@v4
+
+      - name: Instalacja interpretera Lua
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+
+      - name: Test skryptow Lua
+        run: |
+          echo "=== Test: utils/id_generator.lua ==="
+          lua5.4 utils/id_generator.lua
+          echo "=== Test: utils/validator.lua ==="
+          lua5.4 utils/validator.lua
+          echo "=== Test: data/csv_parser.lua ==="
+          lua5.4 data/csv_parser.lua
+          echo "=== Test: bots/command_router.lua ==="
+          lua5.4 bots/command_router.lua
+
+      - name: Konfiguracja Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test skryptow Python
+        run: |
+          echo "=== Test: api/auth.py ==="
+          python3 api/auth.py
+          echo "=== Test: bots/auto_responder.py ==="
+          python3 bots/auto_responder.py
