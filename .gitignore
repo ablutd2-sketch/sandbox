@@ -1,0 +1,26 @@
+# Pliki skompilowane i budowania (C++)
+*.exe
+*.out
+*.o
+*.obj
+build/
+
+# Środowiska i pliki tymczasowe (Python)
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Pliki tymczasowe i logi (Lua / ogólne)
+*.luac
+*.log
+*.tmp
+
+# Zmienne środowiskowe i klucze API
+.env
+
+# Pliki systemowe i edytorów
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
