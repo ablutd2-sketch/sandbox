@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-03",
+  "environment": "sandbox",
+  "users": [
+    {
+      "id": 101,
+      "username": "admin_dev",
+      "role": "admin",
+      "active": true,
+      "tags": ["cpp", "lua", "api"]
+    },
+    {
+      "id": 102,
+      "username": "tester_01",
+      "role": "moderator",
+      "active": true,
+      "tags": ["qa", "webhooks"]
+    },
+    {
+      "id": 103,
+      "username": "guest_user",
+      "role": "viewer",
+      "active": false,
+      "tags": []
+    }
+  ]
+}
