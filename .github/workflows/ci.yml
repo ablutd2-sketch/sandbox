@@ -24,8 +24,10 @@ jobs:
           lua5.4 api/retry.lua
           lua5.4 api/cache.lua
           lua5.4 bots/command_router.lua
+          lua5.4 console/table_printer.lua
           lua5.4 core/queue.lua
           lua5.4 data/csv_parser.lua
+          lua5.4 security/cipher.lua
           lua5.4 src/task_manager.lua
           lua5.4 utils/id_generator.lua
           lua5.4 utils/validator.lua
@@ -40,12 +42,14 @@ jobs:
           python3 api/auth.py
           python3 api/middleware/logger.py
           python3 bots/auto_responder.py
+          python3 console/ansi_logger.py
           python3 core/audit_log.py
           python3 src/event_bus.py
 
       - name: Kompilacja i test C oraz C++
         run: |
           gcc core/checksum.c -o /tmp/checksum && /tmp/checksum
+          g++ -std=c++17 console/arg_parser.cpp -o /tmp/arg_parser && /tmp/arg_parser
           g++ -std=c++17 core/ring_buffer.cpp -o /tmp/ring_buffer && /tmp/ring_buffer
           g++ -std=c++17 -pthread src/thread_pool.cpp -o /tmp/thread_pool && /tmp/thread_pool
           g++ -std=c++17 utils/ini_parser.cpp -o /tmp/ini_parser && /tmp/ini_parser
