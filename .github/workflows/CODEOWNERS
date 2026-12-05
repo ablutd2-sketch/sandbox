@@ -3,12 +3,17 @@
 
 # Podział odpowiedzialności za poszczególne moduły
 /api/ @ablutd2-sketch
+/net/ @ablutd2-sketch
 /shaders/ @ablutd2-sketch
 /src/ @ablutd2-sketch
+/ui/ @ablutd2-sketch
 
-/core/ @przerail7
 /bots/ @przerail7
+/console/ @przerail7
+/core/ @przerail7
 /data/ @przerail7
+/math/ @przerail7
+/security/ @przerail7
 /utils/ @przerail7
 
 # Zmiany w konfiguracji CI/CD wymagają sprawdzenia przez obie osoby
