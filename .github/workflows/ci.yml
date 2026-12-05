@@ -14,8 +14,8 @@ jobs:
       - name: Pobranie kodu z repozytorium
         uses: actions/checkout@v4
 
-      - name: Instalacja narzedzi (Lua, GCC, G++)
-        run: sudo apt-get update && sudo apt-get install -y lua5.4 gcc g++
+      - name: Instalacja narzedzi (Lua, GCC, G++, Ruby)
+        run: sudo apt-get update && sudo apt-get install -y lua5.4 gcc g++ ruby
 
       - name: Test skryptow Lua
         run: |
@@ -26,9 +26,13 @@ jobs:
           lua5.4 bots/command_router.lua
           lua5.4 console/table_printer.lua
           lua5.4 core/queue.lua
+          lua5.4 core/stack.lua
           lua5.4 data/csv_parser.lua
+          lua5.4 math/interpolator.lua
+          lua5.4 net/packet_builder.lua
           lua5.4 security/cipher.lua
           lua5.4 src/task_manager.lua
+          lua5.4 src/version_info.lua
           lua5.4 utils/id_generator.lua
           lua5.4 utils/validator.lua
 
@@ -44,12 +48,22 @@ jobs:
           python3 bots/auto_responder.py
           python3 console/ansi_logger.py
           python3 core/audit_log.py
+          python3 data/health_check.py
+          python3 math/primes.py
+          python3 net/ip_validator.py
+          python3 security/token_gen.py
           python3 src/event_bus.py
+
+      - name: Test skryptow Ruby
+        run: |
+          ruby utils/text_formatter.rb
 
       - name: Kompilacja i test C oraz C++
         run: |
           gcc core/checksum.c -o /tmp/checksum && /tmp/checksum
           g++ -std=c++17 console/arg_parser.cpp -o /tmp/arg_parser && /tmp/arg_parser
           g++ -std=c++17 core/ring_buffer.cpp -o /tmp/ring_buffer && /tmp/ring_buffer
+          g++ -std=c++17 math/vector3.cpp -o /tmp/vector3 && /tmp/vector3
+          g++ -std=c++17 net/url_parser.cpp -o /tmp/url_parser && /tmp/url_parser
           g++ -std=c++17 -pthread src/thread_pool.cpp -o /tmp/thread_pool && /tmp/thread_pool
           g++ -std=c++17 utils/ini_parser.cpp -o /tmp/ini_parser && /tmp/ini_parser
