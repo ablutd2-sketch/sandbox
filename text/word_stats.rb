@@ -16,4 +16,4 @@ sample = <<~TEXT
   Zawiera moduly narzedziowe, testy automatyczne oraz dokumentacje.
 TEXT
 
-analyze_text(sample
+analyze_text(sample)
