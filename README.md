@@ -38,5 +38,5 @@ Publiczne repozytorium testowe do nauki Gita, wspólnej pracy na branchach (Pull
 
 ## 👥 Autorzy
 
-* **[@ablutd2-sketch](https://github.com)**
+* **[@ablutd2](https://github.com)**
 * **[@przerail7](https://github.com)**
